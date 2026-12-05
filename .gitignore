@@ -1,0 +1,7 @@
+# Real credentials: never commit these
+app/config.php
+app/app.yaml
+
+# OS / editor clutter
+.DS_Store
+*.log

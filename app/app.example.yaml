@@ -1,0 +1,24 @@
+# Copy to app.yaml (gitignored) and fill in the real values.
+# Deploy from this directory with: gcloud app deploy
+#
+# Use the PHP version from the course GCP guide if it names one;
+# otherwise the latest php8x runtime App Engine standard supports.
+runtime: php83
+
+automatic_scaling:
+  # PHP sessions are stored on one instance; a second instance would log users out.
+  max_instances: 1
+
+env_variables:
+  CLOUDSQL_CONNECTION_NAME: "PROJECT_ID:REGION:INSTANCE_NAME"
+  DB_NAME: "pantry_buddy"
+  DB_USER: "pb_app"
+  DB_PASS: "CHANGE_ME"
+
+handlers:
+  # Static files served directly, without PHP.
+  - url: /assets
+    static_dir: assets
+  # Everything else goes to the front controller (index.php).
+  - url: /.*
+    script: auto

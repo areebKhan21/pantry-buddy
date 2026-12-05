@@ -1,0 +1,10 @@
+# Files NOT uploaded to App Engine by `gcloud app deploy`.
+#
+# Written by hand on purpose: if this file is missing, gcloud generates one that
+# includes .gitignore. The app gets its DB credentials from env_variables
+# in app.yaml, so config.php is never needed on App Engine.
+.gcloudignore
+config.php
+config.example.php
+app.example.yaml
+.DS_Store
