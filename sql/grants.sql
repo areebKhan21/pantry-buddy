@@ -1,6 +1,6 @@
 USE pantry_buddy;
 
-REATE USER IF NOT EXISTS 'pb_app'@'%'
+CREATE USER IF NOT EXISTS 'pb_app'@'%'
 IDENTIFIED BY 'plz_change_me';
 
 GRANT SELECT, INSERT, UPDATE, DELETE
