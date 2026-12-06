@@ -46,3 +46,10 @@ TO 'pb_app'@'%';
 GRANT SELECT, INSERT, DELETE
 ON pantry_buddy.RelatedTo
 TO 'pb_app'@'%';
+
+CREATE USER IF NOT EXISTS 'admin'@'%'
+IDENTIFIED BY 'plz_change_me2';
+
+GRANT ALL PRIVILEGES
+ON pantry_buddy.*
+TO 'admin'@'%';
