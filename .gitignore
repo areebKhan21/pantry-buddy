@@ -5,3 +5,4 @@ app/app.yaml
 # OS / editor clutter
 .DS_Store
 *.log
+.env
