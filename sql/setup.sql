@@ -130,3 +130,32 @@ FOREIGN KEY (NID)
 REFERENCES Notifications(NID)
 ON DELETE CASCADE
 );
+
+DELIMITER $$
+CREATE Trigger ExpirationNear
+AFTER INSERT ON FoodItem 
+FOR EACH ROW
+BEGIN
+	DECLARE newNID INT;
+INSERT INTO Status (IID, Favorited, Updated)
+VALUES (NEW.IID, FALSE, CURRENT_TIMESTAMP);
+	IF New.ExpirationDate IS NOT NULL
+		AND New.ExpirationDate >= CURRENT_DATE
+		AND New.ExpirationDate <= DATE_ADD(CURRENT_DATE, INTERVAL 3 DAY)
+	THEN
+		INSERT INTO Notifications (UID, Scheduled, Message, isRead, isSent, Type)
+		VALUES (
+		New.UID,
+		CURRENT_TIMESTAMP,
+		'Your food is about to expire!',
+		False,
+		False,
+		'Expiration'
+		);
+		SET newNID = LAST_INSERT_ID();
+		INSERT INTO RelatedTo (IID, NID)
+		VALUES (NEW.IID, newNID);
+	END IF;
+END$$
+DELIMITER ;
+
