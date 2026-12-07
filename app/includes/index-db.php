@@ -28,7 +28,7 @@ function getItems(PDO $db, int $uid): array
     JOIN FoodCategory fc ON fi.CID = fc.CID
     JOIN Location l ON fi.LID = l.LID
     LEFT JOIN Status s ON fi.IID = s.IID
-    WHERE fi.UID = ?
+    WHERE fi.UID = ? AND fi.amount > 0
     ORDER BY fi.ExpirationDate ASC';
 
     $statement = $db->prepare($sql);
