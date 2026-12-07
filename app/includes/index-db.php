@@ -28,7 +28,7 @@ function getItems(PDO $db, int $uid): array
     JOIN FoodCategory fc ON fi.CID = fc.CID
     JOIN Location l ON fi.LID = l.LID
     LEFT JOIN Status s ON fi.IID = s.IID
-    WHERE fi.UID = ?
+    WHERE fi.UID = ? AND fi.amount > 0
     ORDER BY fi.ExpirationDate ASC';
 
     $statement = $db->prepare($sql);
@@ -208,4 +208,56 @@ function deleteItem(PDO $db, int $userId, int $itemId): bool
     $statement = $db->prepare('DELETE FROM FoodItem WHERE IID = ? AND UID = ?');
     $statement->execute([$itemId, $userId]);
     return $statement->rowCount() > 0;
+}
+
+function logConsumption(PDO $db, int $userId, int $itemId, float $amount, string $type): string
+{
+    $amountStr = number_format($amount, 2, '.', '');
+    $db->beginTransaction();
+    try {
+        $statement = $db->prepare('SELECT Unit FROM FoodItem WHERE IID = ? AND UID = ? FOR UPDATE');
+        $statement->execute([$itemId, $userId]);
+        $unit = $statement->fetchColumn();
+        if ($unit === false) {
+            $db->rollBack();
+            return 'not_found';
+        }
+         $statement = $db->prepare('UPDATE FoodItem SET Amount = Amount - ? WHERE IID = ? AND UID = ? AND Amount >= ?');
+        $statement->execute([$amountStr, $itemId, $userId, $amountStr]);
+        if ($statement->rowCount() !== 1) {
+            $db->rollBack();
+            return 'too_much';
+        }
+ 
+        $statement = $db->prepare('INSERT INTO FoodConsumption (IID, ConsumptionType, Unit, Amount) VALUES (?, ?, ?, ?)');
+        $statement->execute([$itemId, $type, $unit, $amountStr]);
+ 
+        $db->commit();
+        return 'ok';
+    } catch (Throwable $e) {
+        $db->rollBack();
+        throw $e;
+    }
+}
+ 
+function getConsumptionLog(PDO $db, int $userId): array
+{
+    $sql = 'SELECT
+        fc.FCID AS id,
+        fc.`Date` AS date,
+        f.FoodName AS name,
+        c.Category AS category,
+        fc.Amount AS amount,
+        fc.Unit AS unit,
+        fc.ConsumptionType  AS type
+        FROM FoodConsumption fc
+        JOIN FoodItem fi ON fi.IID = fc.IID
+        JOIN Food f ON f.FID = fi.FID
+        JOIN FoodCategory c  ON c.CID = fi.CID
+        WHERE fi.UID = ?
+        ORDER BY fc.`Date` DESC, fc.FCID DESC';
+ 
+    $statement = $db->prepare($sql);
+    $statement->execute([$userId]);
+    return $statement->fetchAll(PDO::FETCH_ASSOC);
 }

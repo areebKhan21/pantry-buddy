@@ -30,6 +30,12 @@ switch (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)) {
     case '/delete_food.php':
         require __DIR__ . '/pages/delete_food.php';
         break;
+    case '/consume_food.php':
+        require __DIR__ . '/pages/consume_food.php';
+        break;
+    case '/consumption.php':
+        require __DIR__ . '/pages/consumption.php';
+        break;
     default:
         http_response_code(404);
         exit('Not Found');
