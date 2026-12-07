@@ -27,11 +27,11 @@ try {
              FROM RecipeIngredient ri
              JOIN Food f ON f.FID = ri.FID
              LEFT JOIN (
-                 SELECT FID, LOWER(TRIM(Unit)) AS UnitKey, SUM(Amount) AS Available
+                 SELECT FID, SUM(Amount) AS Available
                  FROM FoodItem
                  WHERE UID = ? AND ExpirationDate >= CURRENT_DATE
-                 GROUP BY FID, LOWER(TRIM(Unit))
-             ) stock ON stock.FID = ri.FID AND stock.UnitKey = LOWER(TRIM(ri.Unit))
+                 GROUP BY FID
+             ) stock ON stock.FID = ri.FID
              WHERE ri.RID IN (' . $placeholders . ')
              ORDER BY f.FoodName, f.FID'
         );
