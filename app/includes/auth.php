@@ -15,3 +15,12 @@ function validFormToken(): bool
     $token = $_POST['csrf'] ?? null;
     return is_string($token) && hash_equals($_SESSION['csrf'], $token);
 }
+
+function requireLogin(): int
+{
+    if (empty($_SESSION['uid'])) {
+        header('Location: login.php', true, 303);
+        exit;
+    }
+    return (int)$_SESSION['uid'];
+}
