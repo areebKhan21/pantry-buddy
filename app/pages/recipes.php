@@ -1,7 +1,8 @@
 <?php
-requireLogin();
+$userId = requireLogin();
 $search = is_string($_GET['search'] ?? null) ? trim($_GET['search']) : '';
 $shortestFirst = ($_GET['sort'] ?? '') === 'cooking_time';
+$readyOnly = ($_GET['sort'] ?? '') === 'ready_to_cook';
 $orderBy = $shortestFirst ? 'CookingTime, RecipeName, RID' : 'RecipeName, RID';
 
 try {
@@ -16,20 +17,33 @@ try {
     $recipes = $statement->fetchAll(PDO::FETCH_ASSOC);
 
     $ingredientsByRecipe = [];
+    $readyByRecipe = [];
     if ($recipes) {
         $recipeIds = array_column($recipes, 'RID');
         $placeholders = implode(', ', array_fill(0, count($recipeIds), '?'));
         $statement = $db->prepare(
-            'SELECT ri.RID, ri.Amount, ri.Unit, f.FoodName, f.Calories
+            'SELECT ri.RID, ri.Amount, ri.Unit, f.FoodName, f.Calories,
+                    COALESCE(stock.Available, 0) >= ri.Amount AS InStock
              FROM RecipeIngredient ri
              JOIN Food f ON f.FID = ri.FID
+             LEFT JOIN (
+                 SELECT FID, LOWER(TRIM(Unit)) AS UnitKey, SUM(Amount) AS Available
+                 FROM FoodItem
+                 WHERE UID = ? AND ExpirationDate >= CURRENT_DATE
+                 GROUP BY FID, LOWER(TRIM(Unit))
+             ) stock ON stock.FID = ri.FID AND stock.UnitKey = LOWER(TRIM(ri.Unit))
              WHERE ri.RID IN (' . $placeholders . ')
              ORDER BY f.FoodName, f.FID'
         );
-        $statement->execute($recipeIds);
+        $statement->execute([$userId, ...$recipeIds]);
         foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $ingredient) {
-            $ingredientsByRecipe[$ingredient['RID']][] = $ingredient;
+            $recipeId = $ingredient['RID'];
+            $ingredientsByRecipe[$recipeId][] = $ingredient;
+            $readyByRecipe[$recipeId] = ($readyByRecipe[$recipeId] ?? true) && (bool) $ingredient['InStock'];
         }
+    }
+    if ($readyOnly) {
+        $recipes = array_filter($recipes, fn ($recipe) => $readyByRecipe[$recipe['RID']] ?? false);
     }
 } catch (RuntimeException $error) {
     error_log('Pantry Buddy recipes error: ' . $error->getMessage());
@@ -68,8 +82,9 @@ require __DIR__ . '/../includes/header.php';
                     <div class="col-md-3">
                         <label for="recipe-sort" class="form-label">Sort By</label>
                         <select id="recipe-sort" name="sort" class="form-select">
-                            <option value="all" <?= !$shortestFirst ? 'selected' : '' ?>>All Recipes</option>
+                            <option value="all" <?= !$shortestFirst && !$readyOnly ? 'selected' : '' ?>>All Recipes</option>
                             <option value="cooking_time" <?= $shortestFirst ? 'selected' : '' ?>>Cooking Time (shortest)</option>
+                            <option value="ready_to_cook" <?= $readyOnly ? 'selected' : '' ?>>Ready to Cook</option>
                         </select>
                     </div>
                     <div class="col-12 d-flex flex-wrap gap-2">
@@ -81,7 +96,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if (!$recipes): ?>
-            <p class="text-muted">No recipes found.</p>
+            <p class="text-muted"><?= $readyOnly ? 'No matching recipes are ready to cook.' : 'No recipes found.' ?></p>
         <?php endif; ?>
 
         <div class="d-grid gap-3">
@@ -98,7 +113,12 @@ require __DIR__ . '/../includes/header.php';
                             </h2>
                             <p class="recipe-description text-muted mb-0"><?= htmlspecialchars($recipe['Instructions']) ?></p>
                         </div>
-                        <span class="text-muted text-nowrap flex-shrink-0"><?= (int) $recipe['CookingTime'] ?> min</span>
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 flex-shrink-0">
+                            <?php if ($readyByRecipe[$recipe['RID']] ?? false): ?>
+                                <span class="badge bg-success">Ready to Cook</span>
+                            <?php endif; ?>
+                            <span class="text-muted text-nowrap"><?= (int) $recipe['CookingTime'] ?> min</span>
+                        </div>
                     </div>
                 </article>
 
