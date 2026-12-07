@@ -133,8 +133,13 @@ require __DIR__ . '/../includes/header.php';
             </p>
         </div>
 
+        <button type="button" class="btn btn-outline-success"
+                data-bs-toggle="modal" data-bs-target="#consumeModal"
+            <?= empty($items) ? 'disabled' : '' ?>>
+            Log Consumption
+        </button>
         <button type="button" class="btn btn-success"
-        data-bs-toggle="modal" data-bs-target="#itemModal" data-mode="add">
+                data-bs-toggle="modal" data-bs-target="#itemModal" data-mode="add">
             + Add Food
         </button>
     </div>
@@ -517,6 +522,58 @@ require __DIR__ . '/../includes/header.php';
         </form>
     </div>
 </div>
+<?php
+$consume_options = $items;
+usort($consume_options, fn($a, $b) => strcasecmp($a['name'], $b['name']));
+?>
+<div class="modal fade" id="consumeModal" tabindex="-1" aria-labelledby="consumeModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" action="consume_food.php" class="modal-content">
+            <input type="hidden" name="csrf" value="<?= escape_html($_SESSION['csrf']) ?>">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="consumeModalTitle">Log Consumption</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label" for="consumeItem">Food</label>
+                    <select name="id" id="consumeItem" class="form-select" required>
+                        <option value="">Choose from your pantry...</option>
+                        <?php foreach ($consume_options as $opt): ?>
+                            <option value="<?= (int)$opt['id'] ?>"
+                                    data-amount="<?= escape_html($opt['amount']) ?>"
+                                    data-unit="<?= escape_html($opt['unit']) ?>">
+                                <?= escape_html($opt['name']) ?>
+                                (<?= escape_html((float)$opt['amount']) ?> <?= escape_html($opt['unit']) ?> left)
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="consumeAmount">Amount used</label>
+                    <div class="input-group">
+                        <input type="number" name="amount" id="consumeAmount" class="form-control"
+                               min="0.01" step="any" required>
+                        <span class="input-group-text" id="consumeUnit">unit</span>
+                    </div>
+                </div>
+                <div class="mb-1">
+                    <label class="form-label" for="consumeType">Usage Type</label>
+                    <select name="type" id="consumeType" class="form-select" required>
+                        <option value="eaten">Eaten</option>
+                        <option value="wasted">Wasted</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-success">Log</button>
+            </div>
+        </form>
+    </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const itemModal = document.getElementById('itemModal');
@@ -537,6 +594,14 @@ itemModal.addEventListener('show.bs.modal', (event) => {
     document.getElementById('itemPurchase').value   = edit ? d.purchase : itemModal.dataset.today;
     document.getElementById('itemExpiration').value = edit ? d.expiration : '';
     document.getElementById('itemFavorite').checked = edit && d.favorite === '1';
+});
+const consumeItem = document.getElementById('consumeItem');
+consumeItem.addEventListener('change', () => {
+    const opt = consumeItem.selectedOptions[0];
+    const amount = document.getElementById('consumeAmount');
+    document.getElementById('consumeUnit').textContent = opt.dataset.unit || 'unit';
+    amount.max = opt.dataset.amount || '';
+    amount.value = '';
 });
 </script>
 
