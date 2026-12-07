@@ -134,8 +134,13 @@ require __DIR__ . '/../includes/header.php';
             </p>
         </div>
 
+        <button type="button" class="btn btn-outline-success"
+                data-bs-toggle="modal" data-bs-target="#consumeModal"
+            <?= empty($items) ? 'disabled' : '' ?>>
+            Log Consumption
+        </button>
         <button type="button" class="btn btn-success"
-        data-bs-toggle="modal" data-bs-target="#itemModal" data-mode="add">
+                data-bs-toggle="modal" data-bs-target="#itemModal" data-mode="add">
             + Add Food
         </button>
     </div>
