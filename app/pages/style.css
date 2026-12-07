@@ -1,0 +1,41 @@
+body {
+    background-color: #f5f7fa;
+}
+
+.dashboard-title {
+    font-weight: 700;
+    color: #263238;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.inventory-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th {
+    white-space: nowrap;
+}
+
+.favorite {
+    color: #e63946;
+    font-size: 1.2rem;
+}
+
+.expired-row {
+    background-color: #f8d7da !important;
+}
+
+.soon-row {
+    background-color: #fff3cd !important;
+}
+
+.fresh-row {
+    background-color: #ffffff !important;
+}
