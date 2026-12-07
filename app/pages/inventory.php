@@ -116,7 +116,6 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="container py-4">
-    <p>Hello, <?= escape_html($_SESSION['username'] ?? 'future user') ?>!</p>
 
     <?php if (!empty($_SESSION['flash'])): ?>
     <div class="alert alert-<?= escape_html($_SESSION['flash']['type']) ?> alert-dismissible fade show">

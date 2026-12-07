@@ -1,5 +1,4 @@
 <nav class="site-nav" aria-label="Main navigation">
-    <a href="/">Home</a>
     <?php if (isset($_SESSION['uid'])): ?>
         <a href="/">Home</a>
         <a href="/recipes.php">Recipes</a>
@@ -7,6 +6,7 @@
             <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
             <button type="submit" class="btn btn-outline-success btn-sm">Log out</button>
         </form>
+        <span class="ms-auto text-end text-break">Hello, <?= htmlspecialchars($_SESSION['username']) ?>!</span>
     <?php else: ?>
         <a href="/login.php">Login</a>
         <a href="/register.php">Register</a>
