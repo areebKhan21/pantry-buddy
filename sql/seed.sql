@@ -33,3 +33,12 @@ VALUES
 (172818, 266, 'White Bread', NULL),
 (168878, 130, 'White Rice', NULL),
 (169736, 371, 'Pasta', NULL);
+
+INSERT INTO Recipe (RecipeName, Instructions, CookingTime)
+VALUES
+('Scrambled Eggs and Toast',
+'Beat eggs and cook in a pan over medium heat. Toast bread and serve together.',
+10),
+('Chicken and Rice',
+'Cook rice according to package instructions. Season and cook chicken thoroughly. Serve together.',
+30);
