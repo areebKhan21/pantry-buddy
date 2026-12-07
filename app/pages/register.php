@@ -36,32 +36,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$pageTitle = 'Register';
+require __DIR__ . '/../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Register</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
-</head>
-<body>
-    <?php require __DIR__ . '/../includes/nav.php'; ?>
-    <main class="container">
-        <h1>Register</h1>
-        <?php if ($message !== ''): ?>
-            <p class="text-danger" role="alert"><?= htmlspecialchars($message) ?></p>
-        <?php endif; ?>
-        <form action="/register.php" method="post">
-            <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
-            <label for="name">Username:</label>
-            <input id="name" type="text" name="name" value="<?= htmlspecialchars($name) ?>" maxlength="20" autocomplete="username" required><br>
-            <label for="emailaddr">Email:</label>
-            <input id="emailaddr" type="email" name="emailaddr" value="<?= htmlspecialchars($email) ?>" maxlength="320" autocomplete="email" required><br>
-            <label for="pwd">Password:</label>
-            <input id="pwd" type="password" name="pwd" autocomplete="new-password" required><br>
-            <input type="submit" value="Register" class="btn btn-primary">
-        </form>
+    <main class="container py-5">
+        <div class="card stat-card auth-card mx-auto p-4 p-sm-5">
+            <h1 class="dashboard-title h2 mb-4">Register</h1>
+            <?php if ($message !== ''): ?>
+                <p class="alert alert-danger" role="alert"><?= htmlspecialchars($message) ?></p>
+            <?php endif; ?>
+            <form action="/register.php" method="post">
+                <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
+                <label for="name" class="form-label">Username</label>
+                <input id="name" type="text" name="name" class="form-control mb-3" value="<?= htmlspecialchars($name) ?>" maxlength="20" autocomplete="username" required>
+                <label for="emailaddr" class="form-label">Email</label>
+                <input id="emailaddr" type="email" name="emailaddr" class="form-control mb-3" value="<?= htmlspecialchars($email) ?>" maxlength="320" autocomplete="email" required>
+                <label for="pwd" class="form-label">Password</label>
+                <input id="pwd" type="password" name="pwd" class="form-control mb-4" autocomplete="new-password" required>
+                <input type="submit" value="Register" class="btn btn-success w-100">
+            </form>
+            <p class="d-flex flex-wrap align-items-center justify-content-center gap-2 border-top pt-3 mt-4 mb-0">
+                Already have an account? <a href="/login.php" class="btn btn-outline-success">Login</a>
+            </p>
+        </div>
     </main>
 </body>
 </html>
