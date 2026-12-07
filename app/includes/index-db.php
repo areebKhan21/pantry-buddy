@@ -148,6 +148,7 @@ function addItem(PDO $db, int $userId, array $d): int
         );
         $statement->execute([$userId, $fid, $cid, $lid, $d['purchase_date'], $d['expiration_date'], $d['amount'], $d['unit']]);
         $iid = (int)$db->lastInsertId();
+        if ($d['favorite']) {setFavorite($db, $userId, $iid, 1);}
         $db->commit();
         return $iid;
     } catch (Throwable $e) {
