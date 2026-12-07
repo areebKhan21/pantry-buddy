@@ -44,6 +44,10 @@ try {
     }
     if ($readyOnly) {
         $recipes = array_filter($recipes, fn ($recipe) => $readyByRecipe[$recipe['RID']] ?? false);
+    } elseif (!$shortestFirst) {
+        usort($recipes, fn ($a, $b) =>
+            ($readyByRecipe[$b['RID']] ?? false) <=> ($readyByRecipe[$a['RID']] ?? false)
+        );
     }
 } catch (RuntimeException $error) {
     error_log('Pantry Buddy recipes error: ' . $error->getMessage());
