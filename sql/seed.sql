@@ -10,3 +10,26 @@ VALUES
 ('Carbs', 'Anything that comes from a grain'),
 ('Snacks', 'guilty pleasures'),
 ('Beverages', 'Drinks of all flavors and colors');
+
+INSERT INTO Location (Location)
+VALUES
+('Refrigerator'),
+('Freezer'),
+('Pantry'),
+('Cabinet'),
+('Counter');
+
+INSERT INTO Food (FDCID, Calories, FoodName, FoodPic)
+VALUES
+(171688, 52, 'Apple', NULL),
+(169097, 47, 'Orange', NULL),
+(170393, 41, 'Carrot', NULL),
+(170457, 18, 'Tomato', NULL),
+(171477, 165, 'Chicken Breast', NULL),
+(171287, 143, 'Egg', NULL),
+(23572, 254, 'Ground Beef', NULL),
+(171265, 61, 'Milk', NULL),
+(170886, 63, 'Yogurt', NULL),
+(172818, 266, 'White Bread', NULL),
+(168878, 130, 'White Rice', NULL),
+(169736, 371, 'Pasta', NULL);
