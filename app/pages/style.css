@@ -39,3 +39,19 @@ body {
 .fresh-row {
     background-color: #ffffff !important;
 }
+
+.auth-card {
+    max-width: 28rem;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+}
+
+.site-nav a {
+    color: #198754;
+    font-weight: 600;
+}
