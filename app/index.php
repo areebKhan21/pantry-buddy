@@ -15,6 +15,9 @@ switch (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)) {
     case '/recipes.php':
         require __DIR__ . '/pages/recipes.php';
         break;
+    case '/notifications.php':
+        require __DIR__ . '/pages/notifications.php';
+        break;
     case '/register.php':
         require __DIR__ . '/pages/register.php';
         break;
