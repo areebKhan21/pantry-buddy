@@ -42,3 +42,20 @@ VALUES
 ('Chicken and Rice',
 'Cook rice according to package instructions. Season and cook chicken thoroughly. Serve together.',
 30);
+
+INSERT INTO RecipeIngredient (RID, FID, Amount, Unit)
+SELECT r.RID, f.FID, ingredients.Amount, ingredients.Unit
+FROM (
+    SELECT 'Scrambled Eggs and Toast' AS RecipeName,
+           'Egg' AS FoodName, 2 AS Amount, 'pieces' AS Unit
+    UNION ALL
+    SELECT 'Scrambled Eggs and Toast', 'White Bread', 2, 'slices'
+    UNION ALL
+    SELECT 'Chicken and Rice', 'Chicken Breast', 1, 'piece'
+    UNION ALL
+    SELECT 'Chicken and Rice', 'White Rice', 1, 'cup'
+) AS ingredients
+JOIN Recipe r
+    ON r.RecipeName = ingredients.RecipeName
+JOIN Food f
+    ON f.FoodName = ingredients.FoodName;
