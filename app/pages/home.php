@@ -1,19 +1,7 @@
 <?php
-require __DIR__ . '/../includes/index-db.php';
+require __DIR__ . '/../includes/auth.php';
 
-try {
-    require __DIR__ . '/../includes/connect-db.php';
-    $user = getUser($db, 1);
-} catch (RuntimeException $error) {
-    error_log('Pantry Buddy database error: ' . $error->getMessage());
-    http_response_code(500);
-    exit('Database request failed.');
-}
-
-if ($user === null) {
-    http_response_code(404);
-    exit('Test user not found.');
-}
+$displayName = $_SESSION['username'] ?? 'future user';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +12,7 @@ if ($user === null) {
 <body>
     <?php require __DIR__ . '/../includes/nav.php'; ?>
     <main>
-        <p>Hello, <?= htmlspecialchars($user['Username']) ?></p>
+        <p>Hello, <?= htmlspecialchars($displayName) ?>!</p>
     </main>
 </body>
 </html>
