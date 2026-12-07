@@ -6,7 +6,8 @@ switch (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)) {
     case '/':
     case '/index.php':
     case '/home.php':
-        require __DIR__ . '/pages/home.php';
+    case '/inventory.php':
+        require __DIR__ . '/pages/inventory.php';
         break;
     case '/login.php':
         require __DIR__ . '/pages/login.php';
@@ -16,6 +17,15 @@ switch (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)) {
         break;
     case '/logout.php':
         require __DIR__ . '/pages/logout.php';
+        break;
+    case '/add_food.php':
+        require __DIR__ . '/pages/add_food.php';
+        break;
+    case '/edit_food.php':
+        require __DIR__ . '/pages/edit_food.php';
+        break;
+    case '/delete_food.php':
+        require __DIR__ . '/pages/delete_food.php';
         break;
     default:
         http_response_code(404);

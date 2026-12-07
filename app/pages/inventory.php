@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 $uID = requireLogin();
 require __DIR__ . '/../includes/index-db.php';
 
@@ -96,16 +96,25 @@ function expiration_status($expiration) {
 
     return 'fresh';
 }
-?>
+$stats = [
+    'total_items' => count($items),
+    'expiring_soon' => 0,
+    'expired_items' => 0,
+    'favorites' => 0,
+];
+foreach ($items as $item) {
+    $status = expiration_status($item['expiration_date']);
+    $stats['expiring_soon'] += (int) ($status === 'soon');
+    $stats['expired_items'] += (int) ($status === 'expired');
+    $stats['favorites'] += (int) !empty($item['favorite']);
+}
 
-<?php
-$page_title = 'Inventory Dashboard';
-require __DIR__ . '/../includes/head.php';
+$pageTitle = 'Inventory Dashboard';
+require __DIR__ . '/../includes/header.php';
 ?>
-<body>
-<?php require __DIR__ . '/../includes/nav.php'; ?>
 
 <div class="container py-4">
+    <p>Hello, <?= escape_html($_SESSION['username'] ?? 'future user') ?>!</p>
 
     <?php if (!empty($_SESSION['flash'])): ?>
     <div class="alert alert-<?= escape_html($_SESSION['flash']['type']) ?> alert-dismissible fade show">
