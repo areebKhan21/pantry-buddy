@@ -1,6 +1,4 @@
 <?php
-require __DIR__ . '/../includes/auth.php';
-
 if (isset($_SESSION['uid'])) {
     header('Location: /', true, 303);
     exit;

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/header.php';
 
 switch (parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)) {
