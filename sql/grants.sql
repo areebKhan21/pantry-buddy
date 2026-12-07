@@ -1,7 +1,7 @@
 USE pantry_buddy;
 
 CREATE USER IF NOT EXISTS 'pb_app'@'%'
-IDENTIFIED BY 'Secret-app-pw!';
+IDENTIFIED BY 'Secret_App_Pw1!';
 
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON pantry_buddy.User
@@ -48,7 +48,7 @@ ON pantry_buddy.RelatedTo
 TO 'pb_app'@'%';
 
 CREATE USER IF NOT EXISTS 'admin'@'%'
-IDENTIFIED BY 'Secret-admin-pw!';
+IDENTIFIED BY 'Secret_Admin_Pw2!';
 
 GRANT ALL PRIVILEGES
 ON pantry_buddy.*
