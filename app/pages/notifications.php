@@ -62,7 +62,7 @@ require __DIR__ . '/../includes/header.php';
                         <?php endif; ?>
                         <?php foreach ($notifications as $notification): ?>
                             <?php $message = $notification['Foods']
-                                ? 'About to expire: ' . implode(', ', $notification['Foods'])
+                                ? 'Your ' . implode(', ', $notification['Foods']) . ' is about to expire!'
                                 : $notification['Message']; ?>
                             <tr>
                                 <td><?= htmlspecialchars($message) ?></td>
