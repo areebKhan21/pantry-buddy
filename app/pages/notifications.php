@@ -4,13 +4,24 @@ $userId = requireLogin();
 try {
     require __DIR__ . '/../includes/connect-db.php';
     $statement = $db->prepare(
-        'SELECT Message, TIMESTAMPDIFF(SECOND, Scheduled, CURRENT_TIMESTAMP) AS SecondsAgo
-         FROM Notifications
-         WHERE UID = ? AND Scheduled <= CURRENT_TIMESTAMP
-         ORDER BY Scheduled DESC, NID DESC'
+        'SELECT n.NID, n.Message, f.FoodName,
+                TIMESTAMPDIFF(SECOND, n.Scheduled, CURRENT_TIMESTAMP) AS SecondsAgo
+         FROM Notifications n
+         LEFT JOIN RelatedTo rt ON rt.NID = n.NID AND n.Type = \'Expiration\'
+         LEFT JOIN FoodItem fi ON fi.IID = rt.IID AND fi.UID = n.UID
+         LEFT JOIN Food f ON f.FID = fi.FID
+         WHERE n.UID = ? AND n.Scheduled <= CURRENT_TIMESTAMP
+         ORDER BY n.Scheduled DESC, n.NID DESC, f.FoodName'
     );
     $statement->execute([$userId]);
-    $notifications = $statement->fetchAll(PDO::FETCH_ASSOC);
+    $notifications = [];
+    foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $id = $row['NID'];
+        $notifications[$id] ??= $row + ['Foods' => []];
+        if ($row['FoodName'] !== null) {
+            $notifications[$id]['Foods'][$row['FoodName']] = $row['FoodName'];
+        }
+    }
 } catch (RuntimeException $error) {
     error_log('Pantry Buddy notifications error: ' . $error->getMessage());
     http_response_code(500);
@@ -50,8 +61,11 @@ require __DIR__ . '/../includes/header.php';
                             </tr>
                         <?php endif; ?>
                         <?php foreach ($notifications as $notification): ?>
+                            <?php $message = $notification['Foods']
+                                ? 'About to expire: ' . implode(', ', $notification['Foods'])
+                                : $notification['Message']; ?>
                             <tr>
-                                <td><?= htmlspecialchars($notification['Message']) ?></td>
+                                <td><?= htmlspecialchars($message) ?></td>
                                 <td class="text-nowrap"><?= notificationTimeAgo((int) $notification['SecondsAgo']) ?></td>
                             </tr>
                         <?php endforeach; ?>
