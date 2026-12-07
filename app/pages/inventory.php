@@ -125,7 +125,7 @@ require __DIR__ . '/../includes/header.php';
     <?php unset($_SESSION['flash']); ?>
     <?php endif; ?>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <h1 class="dashboard-title">Pantry Dashboard</h1>
             <p class="text-muted mb-0">
@@ -133,15 +133,17 @@ require __DIR__ . '/../includes/header.php';
             </p>
         </div>
 
-        <button type="button" class="btn btn-outline-success"
-                data-bs-toggle="modal" data-bs-target="#consumeModal"
-            <?= empty($items) ? 'disabled' : '' ?>>
-            Log Consumption
-        </button>
-        <button type="button" class="btn btn-success"
-                data-bs-toggle="modal" data-bs-target="#itemModal" data-mode="add">
-            + Add Food
-        </button>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+            <button type="button" class="btn btn-outline-success"
+                    data-bs-toggle="modal" data-bs-target="#consumeModal"
+                <?= empty($items) ? 'disabled' : '' ?>>
+                Log Consumption
+            </button>
+            <button type="button" class="btn btn-success"
+                    data-bs-toggle="modal" data-bs-target="#itemModal" data-mode="add">
+                + Add Food
+            </button>
+        </div>
     </div>
 
     <!-- Statistics -->
