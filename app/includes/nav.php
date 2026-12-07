@@ -2,6 +2,7 @@
     <?php if (isset($_SESSION['uid'])): ?>
         <a href="/">Home</a>
         <a href="/recipes.php">Recipes</a>
+        <a href="/notifications.php">Notifications</a>
         <form action="/logout.php" method="post">
             <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf']) ?>">
             <button type="submit" class="btn btn-outline-success btn-sm">Log out</button>
