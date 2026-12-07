@@ -396,7 +396,6 @@ require __DIR__ . '/../includes/head.php';
                             </td>
 
                             <td>
-                                <!-- TODO: Connect to Edit Food page -->
                                 <button type="button" class="btn btn-sm btn-outline-primary"
                                     data-bs-toggle="modal" data-bs-target="#itemModal"
                                     data-mode="edit"
@@ -413,13 +412,12 @@ require __DIR__ . '/../includes/head.php';
                                 </button>
 
                                 <!-- TODO: Connect to Delete Food functionality -->
-                                <button
-                                    type="button"
-                                    class="btn btn-sm btn-outline-danger"
-                                    onclick="alert('TODO: Connect delete functionality')"
-                                >
-                                    Delete
-                                </button>
+                                <form method="POST" action="delete_food.php" class="d-inline"
+                                        onsubmit="return confirm('Delete this item?');">
+                                    <input type="hidden" name="csrf" value="<?= escape_html($_SESSION['csrf']) ?>">
+                                    <input type="hidden" name="id" value="<?= (int)$item['id'] ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
                             </td>
 
                         </tr>
