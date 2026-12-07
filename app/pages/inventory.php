@@ -14,6 +14,8 @@ try {
     exit('Database request failed.');
 }
 
+$today      = date('Y-m-d');
+$three_days = date('Y-m-d', strtotime('+3 days'));
 $search = strtolower(trim($_GET['search'] ?? ''));
 $category_filter = $_GET['category'] ?? '';
 $location_filter = $_GET['location'] ?? '';
@@ -516,7 +518,7 @@ require __DIR__ . '/../includes/header.php';
         </form>
     </div>
 </div>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 const itemModal = document.getElementById('itemModal');
 itemModal.addEventListener('show.bs.modal', (event) => {
